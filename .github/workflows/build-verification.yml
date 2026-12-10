@@ -59,7 +59,7 @@ jobs:
           cache-disabled: true
           develocity-access-key: ${{ steps.develocity-oidc.outputs.access-key }}
       - name: Setup Develocity Artifact Cache
-        uses: gradle/develocity-artifact-cache-github-action@0366b879b8a1dce1303e672064645c5cc228e0b9 # v1.2.0
+        uses: gradle/develocity-artifact-cache-github-action@c05b80035f5701ba9526c9dd66cf84b7e9d85200 # v1.3.0
         with:
           develocity-edge-url: https://usw2-edge.solutions-team.gradle.com
           develocity-auth: workload-identity
@@ -99,7 +99,7 @@ jobs:
           cache-disabled: true
           develocity-access-key: ${{ steps.develocity-oidc.outputs.access-key }}
       - name: Setup Develocity Artifact Cache
-        uses: gradle/develocity-artifact-cache-github-action@0366b879b8a1dce1303e672064645c5cc228e0b9 # v1.2.0
+        uses: gradle/develocity-artifact-cache-github-action@c05b80035f5701ba9526c9dd66cf84b7e9d85200 # v1.3.0
         with:
           develocity-edge-url: https://usw2-edge.solutions-team.gradle.com
           develocity-auth: workload-identity
@@ -178,7 +178,7 @@ jobs:
           cache-disabled: true
           develocity-access-key: ${{ steps.develocity-oidc.outputs.access-key }}
       - name: Setup Develocity Artifact Cache
-        uses: gradle/develocity-artifact-cache-github-action@0366b879b8a1dce1303e672064645c5cc228e0b9 # v1.2.0
+        uses: gradle/develocity-artifact-cache-github-action@c05b80035f5701ba9526c9dd66cf84b7e9d85200 # v1.3.0
         with:
           develocity-edge-url: https://usw2-edge.solutions-team.gradle.com
           develocity-auth: workload-identity

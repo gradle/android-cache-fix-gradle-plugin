@@ -31,7 +31,7 @@ jobs:
         echo "::add-mask::$token"
         echo "access-key=solutions.develocity.cloud=$token" >> "$GITHUB_OUTPUT"
     - name: Submit dependency graph
-      uses: gradle/actions/dependency-submission@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+      uses: gradle/actions/dependency-submission@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
       with:
         develocity-access-key: ${{ steps.develocity-oidc.outputs.access-key }}
       env:

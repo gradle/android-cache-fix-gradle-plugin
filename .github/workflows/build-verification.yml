@@ -41,23 +41,11 @@ jobs:
         with:
           java-version: 21
           distribution: 'temurin'
-      - name: Get GitHub OIDC token for setup-gradle
-        id: develocity-oidc
-        run: |
-          if [ -z "$ACTIONS_ID_TOKEN_REQUEST_URL" ]; then
-            echo "::warning::No GitHub OIDC token available (e.g. PR from a fork), Develocity will not be authenticated"
-            exit 0
-          fi
-          token=$(curl -sSfG -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-            --data-urlencode "audience=https://solutions.develocity.cloud" \
-            "$ACTIONS_ID_TOKEN_REQUEST_URL" | jq -r .value)
-          echo "::add-mask::$token"
-          echo "access-key=solutions.develocity.cloud=$token" >> "$GITHUB_OUTPUT"
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+        uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
         with:
           cache-disabled: true
-          develocity-access-key: ${{ steps.develocity-oidc.outputs.access-key }}
+          develocity-url: https://solutions.develocity.cloud
       - name: Setup Develocity Artifact Cache
         uses: gradle/develocity-artifact-cache-github-action@c05b80035f5701ba9526c9dd66cf84b7e9d85200 # v1.3.0
         with:
@@ -81,23 +69,11 @@ jobs:
         with:
           java-version: 21
           distribution: 'temurin'
-      - name: Get GitHub OIDC token for setup-gradle
-        id: develocity-oidc
-        run: |
-          if [ -z "$ACTIONS_ID_TOKEN_REQUEST_URL" ]; then
-            echo "::warning::No GitHub OIDC token available (e.g. PR from a fork), Develocity will not be authenticated"
-            exit 0
-          fi
-          token=$(curl -sSfG -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-            --data-urlencode "audience=https://solutions.develocity.cloud" \
-            "$ACTIONS_ID_TOKEN_REQUEST_URL" | jq -r .value)
-          echo "::add-mask::$token"
-          echo "access-key=solutions.develocity.cloud=$token" >> "$GITHUB_OUTPUT"
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+        uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
         with:
           cache-disabled: true
-          develocity-access-key: ${{ steps.develocity-oidc.outputs.access-key }}
+          develocity-url: https://solutions.develocity.cloud
       - name: Setup Develocity Artifact Cache
         uses: gradle/develocity-artifact-cache-github-action@c05b80035f5701ba9526c9dd66cf84b7e9d85200 # v1.3.0
         with:
@@ -160,23 +136,11 @@ jobs:
         with:
           java-version: 21
           distribution: 'temurin'
-      - name: Get GitHub OIDC token for setup-gradle
-        id: develocity-oidc
-        run: |
-          if [ -z "$ACTIONS_ID_TOKEN_REQUEST_URL" ]; then
-            echo "::warning::No GitHub OIDC token available (e.g. PR from a fork), Develocity will not be authenticated"
-            exit 0
-          fi
-          token=$(curl -sSfG -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-            --data-urlencode "audience=https://solutions.develocity.cloud" \
-            "$ACTIONS_ID_TOKEN_REQUEST_URL" | jq -r .value)
-          echo "::add-mask::$token"
-          echo "access-key=solutions.develocity.cloud=$token" >> "$GITHUB_OUTPUT"
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+        uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
         with:
           cache-disabled: true
-          develocity-access-key: ${{ steps.develocity-oidc.outputs.access-key }}
+          develocity-url: https://solutions.develocity.cloud
       - name: Setup Develocity Artifact Cache
         uses: gradle/develocity-artifact-cache-github-action@c05b80035f5701ba9526c9dd66cf84b7e9d85200 # v1.3.0
         with:

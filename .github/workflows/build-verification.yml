@@ -42,7 +42,7 @@ jobs:
           java-version: 21
           distribution: 'temurin'
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
         with:
           cache-disabled: true
           develocity-url: https://solutions.develocity.cloud
@@ -70,7 +70,7 @@ jobs:
           java-version: 21
           distribution: 'temurin'
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
         with:
           cache-disabled: true
           develocity-url: https://solutions.develocity.cloud
@@ -137,7 +137,7 @@ jobs:
           java-version: 21
           distribution: 'temurin'
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
         with:
           cache-disabled: true
           develocity-url: https://solutions.develocity.cloud

@@ -18,21 +18,9 @@ jobs:
       with:
         distribution: temurin
         java-version: 21
-    - name: Get GitHub OIDC token for dependency-submission
-      id: develocity-oidc
-      run: |
-        if [ -z "$ACTIONS_ID_TOKEN_REQUEST_URL" ]; then
-          echo "::warning::No GitHub OIDC token available (e.g. PR from a fork), Develocity will not be authenticated"
-          exit 0
-        fi
-        token=$(curl -sSfG -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-          --data-urlencode "audience=https://solutions.develocity.cloud" \
-          "$ACTIONS_ID_TOKEN_REQUEST_URL" | jq -r .value)
-        echo "::add-mask::$token"
-        echo "access-key=solutions.develocity.cloud=$token" >> "$GITHUB_OUTPUT"
     - name: Submit dependency graph
       uses: gradle/actions/dependency-submission@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
       with:
-        develocity-access-key: ${{ steps.develocity-oidc.outputs.access-key }}
+        develocity-url: https://solutions.develocity.cloud
       env:
         DEPENDENCY_GRAPH_EXCLUDE_CONFIGURATIONS: '.*[Tt]est(Compile|Runtime)Classpath'

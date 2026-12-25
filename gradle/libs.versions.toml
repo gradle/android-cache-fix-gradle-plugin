@@ -5,7 +5,7 @@ android-gradlePlugin = "8.1.4"
 android-sdkBuildTools = "32.5.3"
 gradle-pluginPublish = "2.2.1"
 guava = "33.7.2-jre"
-okio = "3.18.2"
+okio = "3.19.0"
 # Gradle plugins must use Groovy 4
 # https://docs.gradle.org/current/userguide/compatibility.html#groovy
 spock = "2.5-groovy-4.0"
